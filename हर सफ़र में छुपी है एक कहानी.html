@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>सफ़र | SAFAR — Every Journey, A Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#152238;
+    --sand:#F1E6D2;
+    --cream:#FBF7EF;
+    --teal:#0E5C56;
+    --teal-dark:#0A3F3B;
+    --marigold:#E8A33D;
+    --coral:#E15B4F;
+    --line:rgba(21,34,56,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{font-family:'Fraunces', serif;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{text-decoration:none; color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    padding:22px 0;
+    transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{
+    background:rgba(251,247,239,0.92);
+    backdrop-filter:blur(8px);
+    padding:14px 0;
+    box-shadow:0 1px 0 var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between;}
+  .logo{
+    display:flex; align-items:baseline; gap:8px;
+    font-size:22px; font-weight:600; letter-spacing:.02em;
+    color:var(--cream);
+    transition:color .35s ease;
+  }
+  header.scrolled .logo{color:var(--ink);}
+  .logo .devanagari{font-size:24px;}
+  .logo small{font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.18em; opacity:.65; font-weight:500;}
+  .navlinks{display:flex; gap:38px; font-size:14px; font-weight:500;}
+  .navlinks a{color:var(--cream); opacity:.85; transition:opacity .35s ease, color .35s ease;}
+  header.scrolled .navlinks a{color:var(--ink);}
+  .navlinks a:hover{opacity:1;}
+  .navlinks a.cta-nav{
+    background:var(--marigold); color:var(--ink) !important; opacity:1;
+    padding:9px 18px; border-radius:999px; font-weight:600;
+  }
+  @media (max-width:820px){ .navlinks{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:120px;
+    background:
+      linear-gradient(180deg, rgba(13,22,38,.45) 0%, rgba(13,22,38,.6) 55%, rgba(11,17,28,.92) 100%),
+      radial-gradient(1100px 700px at 15% 0%, rgba(28,53,80,.4) 0%, transparent 60%),
+      url('https://images.pexels.com/photos/35746669/pexels-photo-35746669.jpeg?auto=compress&cs=tinysrgb&w=1600');
+    background-size:cover;
+    background-position:center;
+    background-color:#16233a;
+    color:var(--cream);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.35) 0, transparent 60%),
+      radial-gradient(2px 2px at 78% 15%, rgba(255,255,255,.25) 0, transparent 60%),
+      radial-gradient(1.5px 1.5px at 45% 8%, rgba(255,255,255,.3) 0, transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; z-index:2;}
+  .eyebrow-route{
+    display:flex; align-items:center; gap:12px;
+    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:.2em;
+    text-transform:uppercase; opacity:.75; margin-bottom:22px;
+  }
+  .eyebrow-route .dashline{flex:0 0 60px; height:1px; background:currentColor; opacity:.5; position:relative;}
+  .eyebrow-route .dashline::after{
+    content:"✈"; position:absolute; right:-4px; top:-8px; font-size:12px;
+  }
+  h1.hero-title{
+    font-size:clamp(42px, 6.4vw, 88px);
+    line-height:1.02; font-weight:600; max-width:14ch;
+    letter-spacing:-.01em;
+  }
+  h1.hero-title em{font-style:italic; color:var(--marigold);}
+  .hero-sub{
+    margin-top:22px; font-size:18px; max-width:46ch; line-height:1.6; opacity:.88; font-weight:400;
+  }
+
+  /* boarding-pass search bar */
+  .search-pass{
+    position:relative;
+    margin-top:56px;
+    background:var(--cream);
+    color:var(--ink);
+    border-radius:18px;
+    display:flex;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.45);
+    max-width:960px;
+  }
+  .search-pass::before{
+    content:"";
+    position:absolute; left:78%; top:-1px; bottom:-1px; width:0;
+    border-left:2px dashed rgba(21,34,56,.25);
+  }
+  .search-field{
+    flex:1; padding:22px 26px; position:relative;
+  }
+  .search-field + .search-field{border-left:1px solid var(--line);}
+  .search-field label{
+    display:block; font-family:'JetBrains Mono', monospace; font-size:10px;
+    letter-spacing:.14em; text-transform:uppercase; opacity:.55; margin-bottom:8px;
+  }
+  .search-field select, .search-field input{
+    border:none; background:none; font-family:'Inter', sans-serif;
+    font-size:15px; font-weight:600; color:var(--ink); width:100%; appearance:none;
+  }
+  .search-field select:focus, .search-field input:focus{outline:none;}
+  .search-go{
+    flex:0 0 22%;
+    background:var(--teal);
+    color:var(--cream);
+    border:none;
+    border-radius:0 18px 18px 0;
+    font-family:'Inter', sans-serif; font-weight:600; font-size:15px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:background .2s ease;
+  }
+  .search-go:hover{background:var(--teal-dark);}
+  .search-go:focus-visible, a:focus-visible, button:focus-visible, select:focus-visible{
+    outline:2px solid var(--marigold); outline-offset:2px;
+  }
+  @media (max-width:820px){
+    .search-pass{flex-wrap:wrap;}
+    .search-field, .search-go{flex:1 1 50%; border-radius:0;}
+    .search-pass::before{display:none;}
+    .search-go{border-radius:0 0 18px 18px; flex:1 1 100%; padding:18px;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:120px 0;}
+  .section-head{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:24px;
+    margin-bottom:56px; flex-wrap:wrap;
+  }
+  .kicker{
+    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:.18em;
+    text-transform:uppercase; color:var(--teal); font-weight:700; margin-bottom:14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .kicker::before{content:"◆"; font-size:9px; color:var(--marigold);}
+  .section-head h2{font-size:clamp(30px,3.6vw,46px); font-weight:600; line-height:1.1; max-width:16ch;}
+  .section-head p{max-width:34ch; opacity:.7; line-height:1.6; font-size:15px;}
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- DESTINATIONS (passport stamps) ---------- */
+  .dest-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:26px;
+  }
+  @media (max-width:980px){.dest-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.dest-grid{grid-template-columns:1fr;}}
+  .dest-card{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    aspect-ratio:3/4;
+    background-size:cover; background-position:center;
+    isolation:isolate;
+    transition:transform .4s ease;
+  }
+  .dest-card:hover{transform:translateY(-8px);}
+  .dest-card::before{
+    content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(21,34,56,0) 35%, rgba(15,20,32,.92) 100%);
+  }
+  .dest-card .info{position:absolute; left:18px; right:18px; bottom:18px; z-index:2; color:var(--cream);}
+  .dest-card .place{font-family:'Fraunces', serif; font-size:22px; font-weight:600;}
+  .dest-card .from{font-family:'JetBrains Mono', monospace; font-size:11px; opacity:.75; margin-top:4px;}
+  .stamp{
+    position:absolute; top:16px; right:16px; z-index:2;
+    width:64px; height:64px; border-radius:50%;
+    border:1.5px dashed rgba(251,247,239,.75);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    color:var(--cream);
+    transform:rotate(-14deg);
+    font-family:'JetBrains Mono', monospace;
+    transition:transform .4s ease;
+  }
+  .dest-card:hover .stamp{transform:rotate(0deg) scale(1.05);}
+  .stamp .code{font-size:15px; font-weight:700; letter-spacing:.03em;}
+  .stamp .yr{font-size:8px; letter-spacing:.12em; opacity:.8; margin-top:1px;}
+
+  /* ---------- PACKAGES (boarding pass cards) ---------- */
+  .pkg-strip{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:28px;
+  }
+  @media (max-width:980px){.pkg-strip{grid-template-columns:1fr; max-width:520px; margin:0 auto;}}
+  .pkg-card{
+    background:var(--cream);
+    border-radius:16px;
+    box-shadow:0 24px 50px -28px rgba(21,34,56,.35);
+    display:flex;
+    min-height:210px;
+    position:relative;
+  }
+  .pkg-main{flex:1 1 68%; padding:28px 24px; display:flex; flex-direction:column;}
+  .pkg-main .route{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.1em;
+    color:var(--teal); font-weight:700; text-transform:uppercase; margin-bottom:12px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .pkg-main .route .plane{color:var(--marigold);}
+  .pkg-main h3{font-size:23px; font-weight:600; line-height:1.2;}
+  .pkg-main .desc{font-size:13.5px; opacity:.68; margin-top:10px; line-height:1.55;}
+  .pkg-main .tags{margin-top:auto; display:flex; gap:8px; flex-wrap:wrap; padding-top:16px;}
+  .pkg-main .tags span{
+    font-size:11px; font-family:'JetBrains Mono', monospace; background:var(--sand);
+    padding:4px 10px; border-radius:999px; color:var(--ink); opacity:.75;
+  }
+  .pkg-stub{
+    flex:0 0 32%;
+    background:var(--ink);
+    color:var(--cream);
+    border-radius:0 16px 16px 0;
+    padding:24px 18px;
+    display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start;
+    position:relative;
+  }
+  .pkg-stub::before{
+    content:"";
+    position:absolute; left:0; top:0; bottom:0; width:0;
+    border-left:2px dashed rgba(251,247,239,.28);
+  }
+  .pkg-stub::after, .pkg-stub .notch-top, .pkg-stub .notch-bot{content:"";}
+  .pkg-card::before{
+    content:""; position:absolute; left:68%; top:-9px; width:18px; height:18px;
+    background:var(--cream); border-radius:50%; box-shadow:0 0 0 6px var(--cream) inset;
+    z-index:3;
+  }
+  .pkg-card::after{
+    content:""; position:absolute; left:68%; bottom:-9px; width:18px; height:18px;
+    background:var(--cream); border-radius:50%;
+    z-index:3;
+  }
+  .pkg-stub .price-label{font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.12em; opacity:.6; text-transform:uppercase;}
+  .pkg-stub .price{font-family:'Fraunces', serif; font-size:28px; font-weight:600; color:var(--marigold); margin-top:6px;}
+  .pkg-stub .per{font-size:10px; opacity:.6; margin-top:2px;}
+  .pkg-stub a{
+    font-size:12px; font-weight:700; border-bottom:1px solid var(--marigold); padding-bottom:2px;
+  }
+
+  /* ---------- SPECIAL OFFERS ---------- */
+  .offers{
+    background:var(--teal);
+    color:var(--cream);
+    border-radius:26px;
+    padding:64px 56px;
+    position:relative;
+    overflow:hidden;
+  }
+  .offers::before{
+    content:"SALE · SALE · SALE · SALE · SALE · SALE · SALE ·";
+    position:absolute; top:20px; left:0; right:0; white-space:nowrap;
+    font-family:'JetBrains Mono', monospace; font-size:13px; letter-spacing:.3em;
+    opacity:.12; font-weight:700;
+  }
+  .offers-grid{
+    display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:36px; position:relative; z-index:1;
+  }
+  @media (max-width:900px){.offers-grid{grid-template-columns:1fr;}}
+  .offers-lead h2{font-size:clamp(28px,3.2vw,40px); font-weight:600; line-height:1.15;}
+  .offers-lead p{margin-top:16px; opacity:.85; line-height:1.6; font-size:14.5px; max-width:32ch;}
+  .offer-card{
+    background:rgba(251,247,239,.08);
+    border:1px solid rgba(251,247,239,.2);
+    border-radius:16px; padding:26px;
+  }
+  .offer-card .off-pct{font-family:'Fraunces', serif; font-size:38px; font-weight:600; color:var(--marigold);}
+  .offer-card h4{margin-top:10px; font-size:16px; font-weight:600;}
+  .offer-card p{margin-top:6px; font-size:13px; opacity:.75; line-height:1.5;}
+  .offer-card .code{
+    margin-top:16px; display:inline-block; font-family:'JetBrains Mono', monospace;
+    font-size:11.5px; letter-spacing:.08em; border:1px dashed rgba(251,247,239,.4);
+    padding:5px 12px; border-radius:8px;
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .review-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:26px;
+  }
+  @media (max-width:980px){.review-grid{grid-template-columns:1fr; max-width:520px; margin:0 auto;}}
+  .review-card{
+    background:var(--cream); border-radius:16px; padding:30px 26px;
+    border:1px solid var(--line);
+    position:relative;
+  }
+  .review-card .quote-mark{
+    font-family:'Fraunces', serif; font-size:52px; color:var(--marigold); line-height:1; opacity:.8;
+  }
+  .review-card p.txt{margin-top:6px; font-size:14.5px; line-height:1.65; opacity:.85;}
+  .review-foot{display:flex; align-items:center; gap:12px; margin-top:22px;}
+  .avatar{
+    width:40px; height:40px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-weight:600; color:var(--cream); font-size:15px;
+  }
+  .review-foot .who b{display:block; font-size:14px;}
+  .review-foot .who span{font-size:12px; opacity:.6; font-family:'JetBrains Mono', monospace;}
+  .stars{color:var(--marigold); font-size:13px; letter-spacing:2px; margin-bottom:4px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    background:var(--ink); color:var(--cream); padding:100px 0 40px; margin-top:40px;
+  }
+  .contact-grid{
+    display:grid; grid-template-columns:1.2fr 1fr 1fr 1fr; gap:44px;
+  }
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr 1fr; row-gap:40px;}}
+  @media (max-width:560px){.contact-grid{grid-template-columns:1fr;}}
+  footer .logo-foot{font-family:'Fraunces', serif; font-size:26px; font-weight:600;}
+  footer .logo-foot small{display:block; font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.16em; opacity:.55; margin-top:8px; font-weight:500;}
+  footer p.tagline{margin-top:18px; opacity:.65; font-size:13.5px; max-width:28ch; line-height:1.6;}
+  footer h5{
+    font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    opacity:.55; margin-bottom:18px;
+  }
+  .contact-line{display:flex; align-items:flex-start; gap:10px; margin-bottom:14px; font-size:14px; opacity:.9;}
+  .contact-line svg{flex:0 0 auto; margin-top:2px; opacity:.7;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:12px;}
+  footer ul a{font-size:14px; opacity:.75; transition:opacity .2s ease;}
+  footer ul a:hover{opacity:1;}
+  .social-row{display:flex; gap:12px; margin-top:6px;}
+  .social-row a{
+    width:36px; height:36px; border-radius:50%; border:1px solid rgba(251,247,239,.25);
+    display:flex; align-items:center; justify-content:center; transition:background .2s ease, border-color .2s ease;
+  }
+  .social-row a:hover{background:var(--marigold); border-color:var(--marigold);}
+  .foot-bottom{
+    border-top:1px solid rgba(251,247,239,.14); margin-top:70px; padding-top:26px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:12px; opacity:.5; font-family:'JetBrains Mono', monospace;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo">
+      <span class="devanagari">सफ़र</span><small>SAFAR · TRAVEL CO.</small>
+    </a>
+    <div class="navlinks">
+      <a href="#destinations">Destinations</a>
+      <a href="#packages">Packages</a>
+      <a href="#offers">Offers</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact" class="cta-nav">Plan My Trip</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div class="eyebrow-route"><span>DEL</span><span class="dashline"></span><span>GOA · JAI · KER · MNL</span></div>
+    <h1 class="hero-title">हर सफ़र में छुपी है <em>एक कहानी</em></h1>
+    <p class="hero-sub">Bharat ke pahaadon se lekar samundar tak — hum plan karte hain aapki agli yatra, taaki aap sirf yaadein banaayein. Curated tours, real guides, zero hassle.</p>
+
+    <form class="search-pass" onsubmit="return false;">
+      <div class="search-field">
+        <label>Kahaan jaana hai</label>
+        <select>
+          <option>Goa, India</option>
+          <option>Jaipur, Rajasthan</option>
+          <option>Kerala Backwaters</option>
+          <option>Manali, Himachal</option>
+          <option>Rishikesh, Uttarakhand</option>
+        </select>
+      </div>
+      <div class="search-field">
+        <label>Kab tak</label>
+        <input type="text" value="12 – 18 Sept" />
+      </div>
+      <div class="search-field">
+        <label>Travellers</label>
+        <input type="text" value="2 Adults" />
+      </div>
+      <button class="search-go" type="submit">Search Tours <span aria-hidden="true">→</span></button>
+    </form>
+  </div>
+</section>
+
+<section id="destinations">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Popular Destinations</div>
+        <h2>Jahaan sabse zyada log jaana chahte hain</h2>
+      </div>
+      <p>Har jagah ka apna mizaaj — kahin pahaad, kahin samundar, kahin sirf sannata.</p>
+    </div>
+
+    <div class="dest-grid">
+      <div class="dest-card reveal" style="background-color:#0c3a34; background-image:url('https://images.pexels.com/photos/33742008/pexels-photo-33742008.jpeg?auto=compress&cs=tinysrgb&w=800');">
+        <div class="stamp"><span class="code">GOA</span><span class="yr">IN · BEACH</span></div>
+        <div class="info"><div class="place">Goa</div><div class="from">from ₹8,999 · 4D/3N</div></div>
+      </div>
+      <div class="dest-card reveal" style="background-color:#5b2e17; background-image:url('https://images.pexels.com/photos/14337670/pexels-photo-14337670.jpeg?auto=compress&cs=tinysrgb&w=800');">
+        <div class="stamp"><span class="code">JAI</span><span class="yr">IN · HERITAGE</span></div>
+        <div class="info"><div class="place">Jaipur</div><div class="from">from ₹6,499 · 3D/2N</div></div>
+      </div>
+      <div class="dest-card reveal" style="background-color:#0f2f3d; background-image:url('https://images.pexels.com/photos/35347829/pexels-photo-35347829.jpeg?auto=compress&cs=tinysrgb&w=800');">
+        <div class="stamp"><span class="code">KER</span><span class="yr">IN · BACKWATERS</span></div>
+        <div class="info"><div class="place">Kerala</div><div class="from">from ₹11,999 · 5D/4N</div></div>
+      </div>
+      <div class="dest-card reveal" style="background-color:#1c2a3d; background-image:url('https://images.pexels.com/photos/28933382/pexels-photo-28933382.jpeg?auto=compress&cs=tinysrgb&w=800');">
+        <div class="stamp"><span class="code">MNL</span><span class="yr">IN · HIMALAYA</span></div>
+        <div class="info"><div class="place">Manali</div><div class="from">from ₹9,499 · 5D/4N</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="packages">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Tour Packages</div>
+        <h2>Aapka boarding pass, humari planning</h2>
+      </div>
+      <p>Sab kuch included — stay, transfers, ek local guide jo raasta bhi jaanta hai aur kahaniyan bhi.</p>
+    </div>
+
+    <div class="pkg-strip">
+      <div class="pkg-card reveal">
+        <div class="pkg-main">
+          <div class="route"><span class="plane">✈</span> DEL → GOI · GOA</div>
+          <h3>Goa Beach Retreat</h3>
+          <p class="desc">Sunset cruises, beach shacks aur ek raat ka silent disco. Pura package chill hone ke liye.</p>
+          <div class="tags"><span>4D / 3N</span><span>Flights incl.</span><span>Group of 2+</span></div>
+        </div>
+        <div class="pkg-stub">
+          <div><div class="price-label">Starting</div><div class="price">₹8,999</div><div class="per">per person</div></div>
+          <a href="#contact">Book now →</a>
+        </div>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-main">
+          <div class="route"><span class="plane">✈</span> DEL → JAI · RAJASTHAN</div>
+          <h3>Royal Rajasthan Trail</h3>
+          <p class="desc">Amber Fort ki subah, City Palace ki shaam, aur registan ki ek raat under the stars.</p>
+          <div class="tags"><span>3D / 2N</span><span>Heritage stay</span><span>Family friendly</span></div>
+        </div>
+        <div class="pkg-stub">
+          <div><div class="price-label">Starting</div><div class="price">₹6,499</div><div class="per">per person</div></div>
+          <a href="#contact">Book now →</a>
+        </div>
+      </div>
+
+      <div class="pkg-card reveal">
+        <div class="pkg-main">
+          <div class="route"><span class="plane">✈</span> COK → ALP · KERALA</div>
+          <h3>Kerala Backwater Bliss</h3>
+          <p class="desc">Ek houseboat, naariyal pani, aur Alleppey ke shaant paani mein doobta suraj.</p>
+          <div class="tags"><span>5D / 4N</span><span>Houseboat</span><span>Honeymoon pick</span></div>
+        </div>
+        <div class="pkg-stub">
+          <div><div class="price-label">Starting</div><div class="price">₹11,999</div><div class="per">per person</div></div>
+          <a href="#contact">Book now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offers">
+  <div class="wrap">
+    <div class="offers reveal">
+      <div class="offers-grid">
+        <div class="offers-lead">
+          <div class="kicker" style="color:var(--marigold);">Special Offers</div>
+          <h2>Monsoon se pehle, savings ka mausam</h2>
+          <p>Limited seats · limited dates. Jaldi book karo, warna agla batch September mein.</p>
+        </div>
+        <div class="offer-card">
+          <div class="off-pct">25%</div>
+          <h4>Early Bird — Kerala</h4>
+          <p>15 din pehle book karne par har booking par flat chhoot.</p>
+          <span class="code">EARLY25</span>
+        </div>
+        <div class="offer-card">
+          <div class="off-pct">2+1</div>
+          <h4>Group Escape — Goa</h4>
+          <p>3 logon ke group mein ek ka stay bilkul free.</p>
+          <span class="code">GROUPGOA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Customer Reviews</div>
+        <h2>Humaare travellers kya kehte hain</h2>
+      </div>
+      <p>Har trip ke baad ek nayi kahani — kuch unki zubaani.</p>
+    </div>
+
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="txt">Kerala houseboat trip zindagi ka best decision tha. Har cheez time pe aur bina kisi jhanjhat ke.</p>
+        <div class="review-foot">
+          <div class="avatar" style="background:var(--teal);">R</div>
+          <div class="who"><b>Riya Shah</b><span>Ahmedabad</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="txt">Jaipur ka guide itna acha tha ki lagta hi nahi tha hum tourists hain — bilkul local jaisa feel aaya.</p>
+        <div class="review-foot">
+          <div class="avatar" style="background:var(--coral);">A</div>
+          <div class="who"><b>Aman Patel</b><span>Surat</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="quote-mark">"</div>
+        <div class="stars">★★★★★</div>
+        <p class="txt">Goa package mein price se zyada value mila. Beach shack dinner abhi tak yaad hai!</p>
+        <div class="review-foot">
+          <div class="avatar" style="background:var(--marigold); color:var(--ink);">S</div>
+          <div class="who"><b>Sneha Joshi</b><span>Mumbai</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="logo-foot">सफ़र <small>SAFAR TRAVEL CO.</small></div>
+        <p class="tagline">Bharat ki har gali, ghaati aur samundar ka rasta — hum dikhaate hain.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Get in touch</h5>
+        <div class="contact-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.4a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.2z"/></svg>
+          <span>+91 98765 43210</span>
+        </div>
+        <div class="contact-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z" fill="none"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
+          <span>hello@safar.travel</span>
+        </div>
+        <div class="contact-line">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>SG Highway, Ahmedabad, GJ</span>
+        </div>
+      </div>
+
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#destinations">Destinations</a></li>
+          <li><a href="#packages">Tour Packages</a></li>
+          <li><a href="#offers">Special Offers</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Booking Policy</a></li>
+          <li><a href="#">Cancellations</a></li>
+          <li><a href="#">Travel Insurance</a></li>
+          <li><a href="#">FAQs</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 SAFAR TRAVEL CO.</span>
+      <span>DEL · GOA · JAI · KER · MNL — AND EVERYWHERE IN BETWEEN</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
